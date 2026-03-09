@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Feud BSBA MM 3-8</title>
+    <style>
+        * { box-sizing: border-box; }
+        
+        body { font-family: 'Arial', sans-serif; background: #000b1a; color: white; text-align: center; padding: 0; margin: 0; overflow-x: hidden; }
+        
+        /* START SCREEN LOBBY */
+        #start-screen {
+            display: flex;
+            flex-direction: column; /* Aligns photo then button below */
+            height: 100vh;
+            width: 100vw;
+            background: #000b1a; /* Dark Blue/Black background */
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 2000;
+        }
+
+        .photo-container {
+            width: 85%;
+            max-width: 600px;
+            margin-bottom: 30px;
+            border: 8px solid #ffae00; /* Golden Border */
+            border-radius: 15px;
+            box-shadow: 0 0 40px rgba(255, 174, 0, 0.4);
+            overflow: hidden;
+            animation: fadeIn 1.5s;
+        }
+
+        .photo-container img {
+            width: 100%;
+            display: block;
+        }
+
+        /* GAME SCREEN */
+        #game-screen { display: none; padding: 10px; background: #001f3f; min-height: 100vh; }
+        
+        /* CONGRATS SCREEN */
+        #congrats-screen { 
+            display: none; 
+            height: 100vh;
+            width: 100vw;
+            background: url('https://i.ibb.co/B54mpZ7T/background.jpg') no-repeat center center fixed; 
+            background-size: cover;
+            position: fixed; 
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        
+        .overlay {
+            background: rgba(0, 0, 0, 0.8); 
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content-box {
+            padding: 40px;
+            border-radius: 20px;
+            border: 4px solid #ffae00;
+            background: rgba(0, 31, 63, 0.9);
+            max-width: 90%;
+            width: 450px;
+            box-shadow: 0 0 20px rgba(255, 174, 0, 0.5);
+        }
+
+        /* Elements */
+        h1 { background: linear-gradient(to bottom, #ffae00, #d48c00); color: black; padding: 15px; border-radius: 10px; border: 3px solid white; text-shadow: 1px 1px 2px white; margin-bottom: 5px; font-size: 22px; }
+        .question { background: #003366; padding: 10px; margin-bottom: 15px; border-radius: 5px; font-style: italic; border-left: 5px solid #ffae00; border-right: 5px solid #ffae00; }
+        .score-board { font-size: 28px; color: #00ff00; margin-bottom: 10px; font-weight: bold; text-shadow: 2px 2px black; }
+        .grid-container { display: grid; grid-template-columns: 1fr; gap: 8px; max-width: 500px; margin: auto; }
+        .answer-slot { background: linear-gradient(180deg, #004488 0%, #002244 100%); border: 2px solid #ffae00; padding: 12px; font-size: 18px; position: relative; cursor: pointer; border-radius: 5px; height: 35px; display: flex; align-items: center; justify-content: center; }
+        .slot-number { position: absolute; left: 10px; background: #ffae00; color: black; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .text-content { display: none; width: 100%; justify-content: space-between; padding: 0 40px; font-weight: bold; text-transform: uppercase; }
+        .points { color: #ffae00; font-weight: bold; background: black; padding: 2px 8px; border-radius: 3px; }
+        .revealed { background: #0066cc !important; border-color: #00ff00; }
+        .revealed .text-content { display: flex; }
+        .revealed .slot-number { display: none; }
+
+        .btn-container { margin-top: 20px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        button { padding: 15px 40px; font-size: 18px; color: white; border: 2px solid white; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        
+        .btn-start { background: #ffae00; color: black; border: 3px solid white; box-shadow: 0 5px 15px rgba(255, 174, 0, 0.4); }
+        .btn-start:hover { transform: scale(1.1); background: #fff; }
+        
+        .btn-reset { background: #ff0000; font-size: 14px; padding: 10px 20px; }
+        .btn-finish { background: #00ff00; color: black; border: 2px solid black; font-size: 14px; padding: 10px 20px; }
+
+        .big-text { font-size: 32px; color: #ffae00; text-shadow: 2px 2px #000; margin-bottom: 20px; font-weight: bold; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div id="start-screen">
+    <div class="photo-container">
+        <img src="https://i.ibb.co/tpmpT7ys/start-bg.jpg" alt="BSBA MM 3-8">
+    </div>
+    <div class="big-text">BSBA MM 3-8<br>FAMILY FEUD</div>
+    <button class="btn-start" onclick="startGame()">START GAME</button>
+</div>
+
+<div id="game-screen">
+    <h1>FAMILY FEUD: BSBA MM 3-8</h1>
+    <div class="question">"Bakit nag-sisipag pumasok ang isang estudyante?"</div>
+    <div class="score-board">TOTAL: <span id="total">0</span></div>
+
+    <div class="grid-container">
+        <div class="answer-slot" onclick="reveal(this, 8)"><div class="slot-number">1</div><div class="text-content"><span>INSPIRASYON / CRUSH</span><span class="points">8</span></div></div>
+        <div class="answer-slot" onclick="reveal(this, 15)"><div class="slot-number">2</div><div class="text-content"><span>MAKATAPOS / DIPLOMA</span><span class="points">15</span></div></div>
+        <div class="answer-slot" onclick="reveal(this, 2)"><div class="slot-number">3</div><div class="text-content"><span>OOTD / TIKTOK</span><span class="points">2</span></div></div>
+        <div class="answer-slot" onclick="reveal(this, 21)"><div class="slot-number">4</div><div class="text-content"><span>BARKADA / FRIENDS</span><span class="points">21</span></div></div>
+        <div class="answer-slot" onclick="reveal(this, 32)"><div class="slot-number">5</div><div class="text-content"><span>BAON / ALLOWANCE</span><span class="points">32</span></div></div>
+        <div class="answer-slot" onclick="reveal(this, 4)"><div class="slot-number">6</div><div class="text-content"><span>ATTENDANCE (NO F.A.)</span><span class="points">4</span></div></div>
+        <div class="answer-slot" onclick="reveal(this, 10)"><div class="slot-number">7</div><div class="text-content"><span>PANGARAP / CAREER</span><span class="points">10</span></div></div>
+        <div class="answer-slot" onclick="reveal(this, 1)"><div class="slot-number">8</div><div class="text-content"><span>MATUTO / MATUTUNAN</span><span class="points">1</span></div></div>
+        <div class="answer-slot" onclick="reveal(this, 5)"><div class="slot-number">9</div><div class="text-content"><span>MAGULANG / PAMILYA</span><span class="points">5</span></div></div>
+        <div class="answer-slot" onclick="reveal(this, 2)"><div class="slot-number">10</div><div class="text-content"><span>WI-FI / AIRCON</span><span class="points">2</span></div></div>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn-reset" onclick="location.reload()">RESET GAME</button>
+        <button class="btn-finish" onclick="showCongrats()">FINISH GAME</button>
+    </div>
+</div>
+
+<div id="congrats-screen">
+    <div class="overlay">
+        <div class="content-box">
+            <div class="big-text">CONGRATULATIONS🎉</div>
+            <div style="font-size: 20px; line-height: 1.5; margin-bottom: 20px;">
+                Thank you for participating, BSBA MM 3-8❤️<br>
+     
+            </div>
+            <button class="btn-reset" onclick="location.reload()">PLAY AGAIN</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let totalScore = 0;
+
+    function startGame() {
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('game-screen').style.display = 'block';
+    }
+
+    function reveal(el, pts) {
+        if(!el.classList.contains('revealed')) {
+            el.classList.add('revealed');
+            totalScore += pts;
+            document.getElementById('total').innerText = totalScore;
+        }
+    }
+
+    function showCongrats() {
+        document.getElementById('game-screen').style.display = 'none';
+        document.getElementById('congrats-screen').style.display = 'flex';
+    }
+</script>
+
+</body>
+</html>
